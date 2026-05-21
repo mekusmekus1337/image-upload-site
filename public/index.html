@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Image Upload</title>
+</head>
+<body>
+
+<h2>Upload Image</h2>
+
+<input type="file" id="fileInput">
+
+<button onclick="uploadImage()">Upload</button>
+
+<br><br>
+
+<img id="preview" style="display:none; width:300px;" />
+
+<script>
+function uploadImage() {
+  const file =
+    document.getElementById("fileInput").files[0];
+
+  if (!file) {
+    alert("Pumili muna ng image");
+    return;
+  }
+
+  const formData = new FormData();
+
+  formData.append("image", file);
+
+  fetch("/upload", {
+    method: "POST",
+    body: formData
+  })
+  .then(r => r.json())
+  .then(data => {
+    if (data.success) {
+      const img =
+        document.getElementById("preview");
+
+      img.src = data.fileUrl;
+      img.style.display = "block";
+    }
+  });
+}
+</script>
+
+</body>
+</html>
